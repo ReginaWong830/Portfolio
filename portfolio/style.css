@@ -124,3 +124,27 @@ footer { display: flex; justify-content: space-between; padding: 20px 7vw; backg
 }
 @media (pointer: coarse) { body { cursor: auto; }.cursor { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }.loading-screen { display: none; } }
+
+/* Project media follows the same archive typography and color palette. */
+body.detail-open { overflow: hidden; }
+.project-detail { overscroll-behavior: contain; }
+#detail-title:focus { outline: none; }
+.project-detail.is-echo .detail-cover img { aspect-ratio: auto; object-fit: contain; }
+.project-detail.is-echo .detail-sections p { font-size: 16px; line-height: 1.75; }
+.project-media[hidden] { display: none; }
+.project-media > p { color: var(--mint); font: 14px var(--mono); letter-spacing: .08em; margin: 0 0 32px; }
+.media-section { border-top: 1px solid var(--line); padding: 28px 0 64px; }
+.media-section h3 { margin: 0 0 28px; font: 400 clamp(28px, 3vw, 44px)/1.15 var(--serif); }
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.media-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.media-single { grid-template-columns: minmax(0, 1fr); }
+.media-card { min-width: 0; margin: 0; }
+.media-image-link { display: block; background: var(--bg); cursor: zoom-in; }
+.media-card img { display: block; width: 100%; height: auto; }
+.media-card video { display: block; width: 100%; height: auto; background: #000; color: var(--text); cursor: auto; }
+.media-film video { aspect-ratio: 16 / 9; object-fit: contain; }
+.media-portrait video { aspect-ratio: 3580 / 4960; object-fit: contain; }
+.media-card figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.media-original { color: var(--mint); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .media-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .media-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }.media-section { padding-bottom: 44px; }.project-detail.is-echo .detail-facts { grid-template-columns: 1fr 1fr; } }

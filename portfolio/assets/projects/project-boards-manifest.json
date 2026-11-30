@@ -1,0 +1,47 @@
+[
+  {
+    "project": "storage-overload",
+    "path": "assets/projects/storage-overload/originals/排版_画板 1.jpg",
+    "sha256": "4656c46f6cfae2d501298d41a71728738aa13dfe2f1edac9461d2a927c67e645"
+  },
+  {
+    "project": "storage-overload",
+    "path": "assets/projects/storage-overload/originals/排版-02.jpg",
+    "sha256": "5e8ddbf265ded949c2fab4d9faa69a054c26e02f9923ed2853c0706358ac50a0"
+  },
+  {
+    "project": "storage-overload",
+    "path": "assets/projects/storage-overload/originals/排版-03.jpg",
+    "sha256": "3e6e2ff3b4c6cc2ea71665a63271f1930a4822482b1b3cdc6d9bf3032f4649ba"
+  },
+  {
+    "project": "shape",
+    "path": "assets/projects/shape/originals/排版-04.jpg",
+    "sha256": "8c5ca3375347c7b421b0896b523a4d2bc06e612dbdf1757b7d9d65a137e4ee1c"
+  },
+  {
+    "project": "shape",
+    "path": "assets/projects/shape/originals/排版-05.jpg",
+    "sha256": "2e3f5474364487522e9968548ea9ce5abc531a713626913ad717cf916b7c9607"
+  },
+  {
+    "project": "shape",
+    "path": "assets/projects/shape/originals/排版-06.jpg",
+    "sha256": "01f96773678fb52e7802841a98d4eaf42cd8ea2d978c71d86bbea5ed53aecae1"
+  },
+  {
+    "project": "faith-in-flesh",
+    "path": "assets/projects/faith-in-flesh/originals/排版-07.jpg",
+    "sha256": "6d0bab9df5100c74340de0742675ff2646d96b0cbd9d02d713c762a0da7b2480"
+  },
+  {
+    "project": "faith-in-flesh",
+    "path": "assets/projects/faith-in-flesh/originals/排版-08.jpg",
+    "sha256": "8fb28efe1554c8177a8503cc619afdc6467efe31dc8d1a51bb5b90ac2e7bc100"
+  },
+  {
+    "project": "faith-in-flesh",
+    "path": "assets/projects/faith-in-flesh/originals/排版-09.jpg",
+    "sha256": "43acedfe19b1bb8f52c3a0ea731c86b4e8c2d9800b5f4b227798191d1c741b18"
+  }
+]

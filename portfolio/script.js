@@ -1,12 +1,8 @@
 const projects = [
   { id: 'echo', title: 'ECHO CHAMBER ARCHIVES', subtitle: '回声室档案', year: '2025—2026', accent: '#00f060', image: 'assets/projects/echo/web/main-01-small.jpg', tags: 'Information Visualization / Interactive Media / TouchDesigner' },
-  { id: 'abreath', title: 'ABREATH', subtitle: '一息 · 永春', year: '2025', accent: '#4d8f73', image: 'assets/projects/abreath/cover.svg', tags: 'Brand Identity / Packaging / Visual Identity' },
-  { id: 'mengxi', title: 'MENGXI BITAN', subtitle: '梦溪笔谈', year: '2025', accent: '#f035a5', image: 'assets/projects/mengxi/cover.svg', tags: 'Information Visualization / Editorial Design' },
-  { id: 'bodhisattva', title: 'DIGITAL BODHISATTVA', subtitle: '数字观音', year: '2024', accent: '#a8b7ff', image: 'assets/projects/bodhisattva/cover.svg', tags: 'Digital Art / Editorial Design' },
-  { id: 'healing', title: 'HEALING TRANSFORMATION', subtitle: '重塑疗愈手册', year: '2024', accent: '#f239ac', image: 'assets/projects/healing/cover.svg', tags: 'Information Visualization / Illustration' },
-  { id: 'pattern', title: 'CULTURAL PATTERN', subtitle: '文化纹样', year: '2024', accent: '#69d4d0', image: 'assets/projects/pattern/cover.svg', tags: 'Cultural Design / Pattern Design / Merchandise' }
+  ...additionalProjects
 ];
-const state = { language: localStorage.getItem('portfolio-language') || 'en', project: 'echo' };
+const state = { language: localStorage.getItem('portfolio-language') === 'zh' ? 'zh' : 'en', project: 'echo' };
 const cursor = document.querySelector('.cursor');
 const preview = document.querySelector('.preview-image');
 const previewNumber = document.querySelector('.preview-meta b');
@@ -17,7 +13,7 @@ const roleTranslations = { 'New Media Operations Intern': '新媒体运营实习
 let languageTimer;
 const echoMedia = document.querySelector('#echo-media');
 const detailFields = ['overview', 'background', 'objective', 'process', 'outcome'];
-const defaultDetails = Object.fromEntries(detailFields.map(field => [field, { ...document.querySelector(`#detail-${field}`).dataset }]));
+const projectMedia = [...document.querySelectorAll('[data-project-media]')];
 const echoDetails = {
   overview: {
     en: 'Echo Chamber Archives turns the echo chamber effect into a visual archive. Information graphics, motion posters, editorial objects and an interactive installation reveal how recommendations can narrow what we see.',
@@ -42,11 +38,11 @@ const echoDetails = {
 };
 
 function pauseProjectVideos() {
-  echoMedia.querySelectorAll('video').forEach(video => video.pause());
+  projectDetail.querySelectorAll('video').forEach(video => video.pause());
 }
 
-function activateEchoMedia() {
-  echoMedia.querySelectorAll('img[data-src], video[data-src]').forEach(media => {
+function activateProjectMedia(gallery) {
+  gallery.querySelectorAll('img[data-src], video[data-src]').forEach(media => {
     if (media.dataset.srcset) media.srcset = media.dataset.srcset;
     if (media.dataset.poster) media.poster = media.dataset.poster;
     media.src = media.dataset.src;
@@ -84,12 +80,13 @@ function updateDetail(projectId) {
   const index = projects.indexOf(item);
   if (state.project !== item.id) pauseProjectVideos();
   state.project = item.id;
-  echoMedia.hidden = item.id !== 'echo';
-  projectDetail.classList.toggle('is-echo', item.id === 'echo');
-  if (item.id === 'echo' && !projectDetail.hidden) activateEchoMedia();
+  projectMedia.forEach(gallery => {
+    gallery.hidden = gallery.dataset.projectMedia !== item.id;
+    if (!gallery.hidden && !projectDetail.hidden) activateProjectMedia(gallery);
+  });
   detailFields.forEach(field => {
     const element = document.querySelector(`#detail-${field}`);
-    const copy = item.id === 'echo' ? echoDetails[field] : defaultDetails[field];
+    const copy = item.id === 'echo' ? echoDetails[field] : item.details[field];
     element.dataset.en = copy.en;
     element.dataset.zh = copy.zh;
     element.textContent = copy[state.language];
@@ -97,9 +94,10 @@ function updateDetail(projectId) {
   document.querySelector('.detail-index b').textContent = String(index + 1).padStart(2, '0');
   document.querySelector('#detail-title').textContent = item.title;
   document.querySelector('#detail-subtitle').textContent = item.subtitle;
-  document.querySelector('#detail-year').textContent = item.year;
-  document.querySelector('#detail-tools').textContent = item.id === 'echo' ? 'TouchDesigner' : item.tags;
-  document.querySelector('#detail-role').textContent = state.language === 'zh' ? '待补充' : 'To be confirmed';
+  document.querySelector('#detail-year').textContent = item.year || '';
+  document.querySelector('#detail-year').parentElement.hidden = !item.year;
+  document.querySelector('#detail-tools').textContent = item.id === 'echo' ? 'TouchDesigner / Interactive media' : item.medium[state.language];
+  document.querySelector('#detail-role').textContent = item.id === 'echo' ? (state.language === 'zh' ? '回声室效应 / 信息可视化' : 'Echo chambers / Information visualization') : item.focus[state.language];
   const detailImage = document.querySelector('#detail-image');
   detailImage.src = item.image;
   detailImage.alt = `${item.title} / ${item.subtitle}`;
@@ -228,6 +226,6 @@ updateLanguage(state.language);
 setProject('echo');
 syncProjectFromLocation();
 
-window.addEventListener('load', () => {
+requestAnimationFrame(() => {
   document.querySelector('.loading-screen').classList.add('is-done');
 });

@@ -1,0 +1,85 @@
+{
+  "project": "Echo Chamber Archives / 回声室档案",
+  "files": [
+    {
+      "path": "main-posters/202207100510+黄煜真+01.jpg",
+      "bytes": 2150835,
+      "sha256": "ad02f62ec2f351da714b83d8181ef2005caecf0a0db1ede4d1fdf100b3280d89"
+    },
+    {
+      "path": "main-posters/202207100510+黄煜真+02.jpg",
+      "bytes": 2434132,
+      "sha256": "0c747f8864b4c649ac62c0e6bc1aee833784c3e185af723859a721862d48f126"
+    },
+    {
+      "path": "main-posters/202207100510+黄煜真+03.jpg",
+      "bytes": 2022398,
+      "sha256": "e5d76a5dc8d770f1bf3ef40f5510003c97908047314489ab679afc909a0b6bb1"
+    },
+    {
+      "path": "secondary-posters/202207100510+黄煜真+04.jpg",
+      "bytes": 2246925,
+      "sha256": "466fab703840988456c79115defb852dd66c97c2021fd9f8cb6039ba51e2ddd9"
+    },
+    {
+      "path": "secondary-posters/202207100510+黄煜真+05.jpg",
+      "bytes": 1728240,
+      "sha256": "7529e4931be406706242e1d29d7832b9e0a0b135be50906a21d2c7db03db1dbb"
+    },
+    {
+      "path": "secondary-posters/202207100510+黄煜真+06.jpg",
+      "bytes": 1982456,
+      "sha256": "d22c492f6e13518f96c540acc305a90fd6620187a4e06d0dedadcbb1ed1c4999"
+    },
+    {
+      "path": "motion-posters/deep动态海报.mp4",
+      "bytes": 2580725,
+      "sha256": "294d14904a9bd4b088119f5e9da248b0740c93eff14964aa9e8203b816388ec9"
+    },
+    {
+      "path": "motion-posters/open动态海报.mp4",
+      "bytes": 9472712,
+      "sha256": "b664e8fb88a11b10326f458ba5f168896172b5d36350316a65fb2d42bd3058b1"
+    },
+    {
+      "path": "motion-posters/soft动态海报.mp4",
+      "bytes": 2574919,
+      "sha256": "14997435d6cf940eac55dd0a866c98af91ae8ebaecfec2a59816cfdd0e9391b4"
+    },
+    {
+      "path": "video/李斯+黄煜真.mp4",
+      "bytes": 33292911,
+      "sha256": "5876595a9f2e549244434f744545af560134d97624551adbb5d50e70d64f2e39"
+    },
+    {
+      "path": "collateral/报纸.jpg",
+      "bytes": 11420859,
+      "sha256": "802458e186153ad2f7db08695cc139296b7331388d432f0de33ad8578c7bc180"
+    },
+    {
+      "path": "exhibition/线上展板.jpg",
+      "bytes": 49973675,
+      "sha256": "21bc3911d5f1ad97691fe3c31505c77898ad751078982b5eac84eec4986a7838"
+    },
+    {
+      "path": "exhibition/ppt目录·.png",
+      "bytes": 23883507,
+      "sha256": "8df7d84135b8f4faae4e8d067cb8c1dc4d88f617a4a6703199c8fd5de24538cc"
+    },
+    {
+      "path": "exhibition/9e569855c8d2cc4bd58b2a8a54c30d_livephoto.HEIC",
+      "bytes": 676881,
+      "sha256": "c201d74bacad07bdbc9c82201f3dde8219a016e5aa46b7c6dd0a4353f94c19b8"
+    },
+    {
+      "path": "exhibition/9edd3eb09e9ba5ed47b5642408e39a_livephoto.HEIC",
+      "bytes": 668569,
+      "sha256": "8ddc0cba0bbb7d9b8844de5bf55d7d6e459d56a9f9cadcaf6433fb8d6cca117f"
+    },
+    {
+      "path": "exhibition/f8710c95b6f52782641b456d9a729e.JPG",
+      "bytes": 1037456,
+      "sha256": "1943375af3f72f07cd0a087b3f275940b26e50ccabed2cf1b0d98ad8341f0a08"
+    }
+  ]
+}
